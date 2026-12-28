@@ -82,6 +82,11 @@ li input:checked::after { opacity: 1; }
 #empty { padding: 3.5rem 0 1rem; text-align: center; }
 #empty h2 { font-size: 1.5rem; margin-bottom: .25rem; }
 #empty p { color: var(--ink-2); }
+#install {
+  margin-top: 2.5rem; padding: .75rem .75rem .75rem 1rem; background: var(--field); border-radius: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem;
+}
+#install button { flex: none; background: var(--tag); color: var(--tag-ink); }
 
 #toast {
   position: fixed; z-index: 3; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);

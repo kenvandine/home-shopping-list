@@ -153,5 +153,24 @@ list.onNews((text) => say(text));
 draw();
 list.begin();
 
+// Chrome and Edge say when the page can be installed. Safari on iPhone and iPad
+// never does, so people there are told where to look.
+let installer;
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installer = e;
+  $('install').hidden = false;
+});
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install-now').addEventListener('click', async () => {
+  $('install').hidden = true;
+  await installer.prompt(); // it can be used only once; the browser offers it again later
+});
+if ('standalone' in navigator && !navigator.standalone && isSecureContext) {
+  $('how').textContent = 'To keep the list on your home screen, tap Share, then Add to Home Screen.';
+  $('install-now').hidden = true;
+  $('install').hidden = false;
+}
+
 // Browsers allow this only over HTTPS, or on the machine itself.
 navigator.serviceWorker?.register('sw.js').catch(() => {});

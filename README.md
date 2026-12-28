@@ -34,7 +34,7 @@ expose it to the internet.
 ### As an app on your phone
 
 Installing it, and opening it without signal, need HTTPS, so use the tailnet address
-that pokapod gives you.
+that pokapod gives you. The page offers to install itself, or:
 
 - **Android, Chrome**: menu, then *Add to Home screen*, then *Install*.
 - **iPhone and iPad, Safari**: Share, then *Add to Home Screen*.
