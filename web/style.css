@@ -3,15 +3,17 @@
 @font-face { font-family: Barlow; font-weight: 600; src: url(barlow-600.woff2) format("woff2"); font-display: swap; }
 
 :root {
+  /* The colours of Home Weather Station, so the two look like a family. */
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #17150f);
-  --ink: light-dark(#1d1a10, #f5f1e4);
-  --ink-2: light-dark(#675f49, #b5ad97);
-  --line: light-dark(#e6e1d2, #35312a);
-  --field: light-dark(#f6f3ea, #242119);
-  --tag: light-dark(#ffd21f, #f2c200); /* the yellow of a shelf price tag */
-  --tag-ink: #1d1a10;
-  --red: light-dark(#c4261d, #ff8a7d);
+  --page: light-dark(#edf1f4, #0c1217);
+  --surface: light-dark(#fcfdfd, #161e25);
+  --ink: light-dark(#16202a, #e9eff4);
+  --ink-2: light-dark(#51606d, #9babb8);
+  --line: light-dark(#d9e0e5, #29343d);
+  --axis: light-dark(#b4bfc8, #45535f);
+  --blue: light-dark(#1b64be, #84b9f3);
+  --on-blue: light-dark(#ffffff, #0c1217);
+  --bad: light-dark(#c02a2b, #f07f7f);
 }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -24,7 +26,7 @@ body {
 h1, h2, p, ul { margin: 0; padding: 0; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; border-radius: 8px; min-height: 2.75rem; padding: 0 1rem; font-weight: 500; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wide {
   max-width: 44rem; margin-inline: auto;
@@ -32,40 +34,42 @@ button { cursor: pointer; border: 0; background: none; border-radius: 8px; min-h
 }
 
 header {
-  position: sticky; top: 0; z-index: 2; background: var(--tag); color: var(--tag-ink);
+  position: sticky; top: 0; z-index: 2; background: var(--page); border-bottom: 1px solid var(--line);
   padding: calc(.75rem + env(safe-area-inset-top, 0px)) 0 .75rem;
 }
-header :focus-visible { outline-color: var(--tag-ink); }
 .title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
 h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
-#count { font-weight: 500; white-space: nowrap; }
+#count { color: var(--ink-2); white-space: nowrap; }
 #add { display: flex; gap: .5rem; }
 #what {
-  flex: 1; height: 3rem; border: 0; border-radius: 8px; padding: 0 .9rem; background: #fff; color: #1d1a10;
+  flex: 1; height: 3rem; border: 1px solid var(--axis); border-radius: 8px; padding: 0 .9rem; background: var(--surface);
 }
-#what::placeholder { color: #6b6350; opacity: 1; }
-#add button { background: var(--tag-ink); color: #fff; min-height: 3rem; padding: 0 1.25rem; }
+#what::placeholder { color: var(--ink-2); opacity: 1; }
+#add button { background: var(--blue); color: var(--on-blue); min-height: 3rem; padding: 0 1.25rem; }
 #ideas { display: flex; gap: .5rem; overflow-x: auto; margin-top: .6rem; padding: 3px; scrollbar-width: none; }
-#ideas button { flex: none; background: #fff6; color: #1d1a10; border: 1px solid #1d1a1055; }
+#ideas button { flex: none; background: var(--surface); border: 1px solid var(--line); }
 
-#offline { background: var(--field); padding-block: .6rem; font-size: 1rem; margin-top: .75rem; border-radius: 8px; }
+#offline { padding-top: .75rem; color: var(--ink-2); font-size: 1rem; }
 
 main { padding-top: .5rem; }
 h2 { font-size: 1.0625rem; font-weight: 600; }
-section > h2, .head { margin-top: 1.25rem; }
-section > h2 { padding-bottom: .35rem; color: var(--ink-2); }
+section {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem .25rem; margin-top: .75rem;
+}
+section > h2 { padding-bottom: .1rem; }
 ul { list-style: none; }
-li { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+li { display: flex; align-items: stretch; }
+li + li { border-top: 1px solid var(--line); }
 li label { flex: 1; display: flex; align-items: center; gap: .9rem; min-height: 3.5rem; padding: .5rem 0; cursor: pointer; }
 li input {
   appearance: none; flex: none; width: 1.75rem; height: 1.75rem; margin: 0; border: 2px solid var(--ink-2); border-radius: 50%;
   display: grid; place-items: center; cursor: pointer;
 }
 li input::after {
-  content: ""; width: .8rem; height: .4rem; border: solid var(--tag-ink); border-width: 0 0 3px 3px;
+  content: ""; width: .8rem; height: .4rem; border: solid var(--on-blue); border-width: 0 0 3px 3px;
   transform: translateY(-.1rem) rotate(-45deg); opacity: 0;
 }
-li input:checked { background: var(--tag); border-color: var(--tag); }
+li input:checked { background: var(--blue); border-color: var(--blue); }
 li input:checked::after { opacity: 1; }
 .what { flex: 1; font-size: 1.25rem; overflow-wrap: anywhere; }
 .much { color: var(--ink-2); max-width: 40%; text-align: right; overflow-wrap: anywhere; }
@@ -75,39 +79,39 @@ li input:checked::after { opacity: 1; }
 .more i::before, .more i::after { content: ""; position: absolute; left: 0; }
 .more i::before { top: -7px; }
 .more i::after { top: 7px; }
-#basket { margin-top: 2rem; }
+#basket { margin-top: 1.5rem; padding-top: .5rem; }
 #basket .what { text-decoration: line-through; color: var(--ink-2); }
 .head { display: flex; align-items: center; justify-content: space-between; }
-.head button { background: var(--field); }
+.head button { color: var(--blue); margin-right: -.75rem; padding: 0 .75rem; }
 #empty { padding: 3.5rem 0 1rem; text-align: center; }
 #empty h2 { font-size: 1.5rem; margin-bottom: .25rem; }
 #empty p { color: var(--ink-2); }
 #install {
-  margin-top: 2.5rem; padding: .75rem .75rem .75rem 1rem; background: var(--field); border-radius: 10px;
+  margin-top: 1.5rem; padding: .75rem .75rem .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem;
 }
-#install button { flex: none; background: var(--tag); color: var(--tag-ink); }
+#install button { flex: none; background: var(--blue); color: var(--on-blue); }
 
 #toast {
   position: fixed; z-index: 3; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
   width: max-content; max-width: calc(100vw - 2rem); display: flex; align-items: center; gap: .5rem;
-  background: #1d1a10; color: #fff; border: 1px solid #5a5340; border-radius: 10px; padding: .25rem .25rem .25rem 1rem; min-height: 3.25rem;
+  background: var(--ink); color: var(--surface); border-radius: 10px; padding: .25rem .25rem .25rem 1rem; min-height: 3.25rem;
 }
 #said { overflow-wrap: anywhere; padding-right: .75rem; }
-#toast button { color: var(--tag); font-weight: 600; }
-#toast :focus-visible { outline-color: var(--tag); outline-offset: -3px; }
+#toast button { color: light-dark(#84b9f3, #1b64be); font-weight: 600; }
+#toast :focus-visible { outline-color: currentColor; outline-offset: -3px; }
 
 dialog {
   border: 0; border-radius: 14px; padding: 1.25rem; width: min(26rem, calc(100vw - 2rem));
-  background: var(--page); color: var(--ink);
+  background: var(--surface); color: var(--ink);
 }
 dialog::backdrop { background: #0009; }
 dialog h2 { font-size: 1.375rem; }
 dialog label { display: block; margin: .9rem 0 .25rem; font-weight: 500; font-size: 1rem; }
 dialog input, dialog select {
-  width: 100%; height: 3rem; background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 0 .8rem;
+  width: 100%; height: 3rem; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 0 .8rem;
 }
 .actions { display: flex; gap: .25rem; margin-top: 1.25rem; }
 .actions button { padding: 0 .9rem; }
-#remove { color: var(--red); margin-right: auto; margin-left: -.9rem; }
-.actions .main { background: var(--tag); color: var(--tag-ink); padding: 0 1.4rem; }
+#remove { color: var(--bad); margin-right: auto; margin-left: -.9rem; }
+.actions .main { background: var(--blue); color: var(--on-blue); padding: 0 1.4rem; }
