@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Shopping list</title>
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wide">
+    <div class="title">
+      <h1 id="name">Shopping list</h1>
+      <p id="count"></p>
+    </div>
+    <form id="add" autocomplete="off">
+      <label class="hidden" for="what">Add an item</label>
+      <input id="what" placeholder="Add milk, or 2 lemons" enterkeyhint="done" autocapitalize="sentences" maxlength="160">
+      <button type="submit">Add</button>
+    </form>
+    <div id="ideas" role="group" aria-label="Bought before" hidden></div>
+  </div>
+</header>
+<p id="offline" class="wide" role="status" hidden></p>
+<main class="wide">
+  <div id="empty" hidden>
+    <h2>Nothing to buy</h2>
+    <p>Add something above, or ask the kitchen screen to.</p>
+  </div>
+  <div id="list"></div>
+  <section id="basket" hidden>
+    <div class="head">
+      <h2>In the basket</h2>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <ul id="got"></ul>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span id="said"></span><button type="button" id="undo">Undo</button></div>
+<dialog id="edit" aria-labelledby="edit-title">
+  <form method="dialog" id="edit-form">
+    <h2 id="edit-title">Edit item</h2>
+    <label for="edit-name">Name</label>
+    <input id="edit-name" required maxlength="120">
+    <label for="edit-quantity">Quantity</label>
+    <input id="edit-quantity" maxlength="60" placeholder="2 bags, 500 g">
+    <label for="edit-section">Section</label>
+    <select id="edit-section"></select>
+    <div class="actions">
+      <button type="button" id="remove">Remove</button>
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="main">Save</button>
+    </div>
+  </form>
+</dialog>
+<noscript>This page needs JavaScript to show the list.</noscript>
+</body>
+</html>

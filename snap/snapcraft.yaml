@@ -1,0 +1,51 @@
+name: home-shopping-list
+title: Home Shopping List
+summary: The household's shopping list, on your own server
+description: |
+  A shopping list for everyone at home. It works on a phone in the shop, also
+  where there is no signal, and has a REST API so that other things in the
+  house, such as a voice assistant, can use the list.
+
+  Open http://<this machine>:8100
+
+  There is no login, so keep it on your own network or tailnet.
+
+  Settings: port, listen, list-name.
+base: core26
+version: "0.1.0"
+grade: stable
+confinement: strict
+icon: web/icon.svg
+source-code: https://github.com/kenvandine/home-shopping-list
+
+platforms:
+  amd64:
+    build-on: [amd64, arm64]
+    build-for: [amd64]
+  arm64:
+    build-on: [amd64, arm64]
+    build-for: [arm64]
+
+apps:
+  home-shopping-list:
+    command: bin/home-shopping-list
+  daemon:
+    command: bin/home-shopping-list serve
+    daemon: simple
+    restart-condition: always
+    restart-delay: 5s
+    plugs: [network, network-bind]
+
+parts:
+  app:
+    # The program is one static file, so either machine can build for both.
+    plugin: nil
+    source: .
+    build-snaps: [go/1.27/stable]
+    build-environment:
+      - CGO_ENABLED: "0"
+      - GOARCH: $CRAFT_ARCH_BUILD_FOR
+      - GOTOOLCHAIN: local
+    override-build: |
+      go build -trimpath -ldflags "-s -w -X main.version=$CRAFT_PROJECT_VERSION" \
+        -o "$CRAFT_PART_INSTALL/bin/home-shopping-list" ./cmd/home-shopping-list
