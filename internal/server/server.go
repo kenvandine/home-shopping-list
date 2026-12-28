@@ -304,7 +304,7 @@ func (s *Server) manifest(w http.ResponseWriter, _ *http.Request) {
 	err := json.NewEncoder(w).Encode(map[string]any{
 		"id": "./", "name": s.Name, "short_name": s.Name, "start_url": "./", "scope": "./",
 		"description": "The household's shopping list", "display": "standalone",
-		"background_color": "#ffffff", "theme_color": "#ffd21f",
+		"background_color": "#edf1f4", "theme_color": "#edf1f4",
 		"icons": []any{icon("icon-192.png", "192x192", "any"), icon("icon-512.png", "512x512", "any"),
 			icon("icon-maskable-512.png", "512x512", "maskable")},
 	})
